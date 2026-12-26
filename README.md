@@ -1,4 +1,4 @@
-# 🎫 Smart Ticket Engine
+# 🎫 AI-Powered Knowledge Engine for Smart Support & Ticket Resolution
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
