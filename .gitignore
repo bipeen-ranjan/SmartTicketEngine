@@ -1,0 +1,14 @@
+# Virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Old backup folder
+_archive/
+
+# Runtime generated data & vector indexes
+data/*.faiss
+data/*.json
