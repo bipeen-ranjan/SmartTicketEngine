@@ -177,4 +177,44 @@ st.markdown("---")
 st.subheader("🧩 Fill Knowledge Gap")
 prefill_tid = st.session_state.get("prefill_tid", "")
 tid = st.text_input("Ticket ID", value=prefill_tid, key="fill_tid")
-kb_text = st.text
+kb_text = st.text_area(
+    "Verified Solution / Knowledge Base Article",
+    height=150,
+    placeholder="Enter the verified solution to reuse in future RAG searches...",
+    key="fill_kb_text",
+)
+
+if st.button("Save Knowledge Gap Fix", key="save_kb_btn"):
+    if tid.strip() and kb_text.strip():
+        if handle_fill_gap(tid.strip(), kb_text.strip()):
+            st.success(f"Knowledge Gap saved for `{tid.strip()}`!")
+            st.session_state.pop("prefill_tid", None)
+        else:
+            st.error("Ticket ID not found.")
+    else:
+        st.warning("Please enter both a Ticket ID and the verified solution.")
+
+# ---------------- ANALYTICS ----------------
+st.markdown("---")
+st.subheader("📊 Support Analytics")
+
+a_col1, a_col2 = st.columns(2)
+
+with a_col1:
+    if "parsed_priority" in df.columns:
+        fig, ax = plt.subplots(figsize=(5, 3))
+        prio_counts = df["parsed_priority"].fillna("Unknown").value_counts()
+        sns.barplot(x=prio_counts.index, y=prio_counts.values, ax=ax, palette="viridis")
+        ax.set_title("Tickets by Priority")
+        ax.set_xlabel("Priority")
+        ax.set_ylabel("Count")
+        st.pyplot(fig)
+
+with a_col2:
+    if "sentiment" in df.columns and "ticket_status" in df.columns:
+        fig, ax = plt.subplots(figsize=(5, 3))
+        sns.countplot(data=df, x="sentiment", hue="ticket_status", ax=ax, palette="Set2")
+        ax.set_title("Sentiment by Ticket Status")
+        ax.set_xlabel("Sentiment")
+        ax.set_ylabel("Count")
+        st.pyplot(fig)
