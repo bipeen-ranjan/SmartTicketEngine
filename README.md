@@ -8,7 +8,9 @@
 
 A support ticket assistant built on **Retrieval-Augmented Generation (RAG)**. It finds similar past tickets and uses a **local LLM** to suggest a priority, category and reply.
 
-**[▶ Watch the demo video](./Video_Of_Project.mp4)**
+**[🚀 Live demo](https://smart-ticket-engine.streamlit.app/)** · **[▶ Demo video](./Video_Of_Project.mp4)**
+
+> **Online demo limits:** you can upload a CSV, build the index, find similar tickets, and use the Admin Portal and analytics. AI-generated priority, category and replies need Ollama, which the hosted app can't reach, so it shows a generic fallback reply. Run the project locally for the full experience. Uploaded data and ticket history may be lost when the app restarts.
 
 ## ✨ Features
 
@@ -16,7 +18,7 @@ A support ticket assistant built on **Retrieval-Augmented Generation (RAG)**. It
 - 🤖 **Local analysis** with Ollama: priority, category and suggested reply, with no paid LLM API
 - 🧠 **Text processing:** language detection, sentiment scoring and topic tagging
 - 🧩 **Knowledge gaps:** an admin adds a verified answer, which is reused for tickets with matching topics
-- 🔔 **Slack alerts** (optional) with links to the Admin Portal
+- 🔔 **Slack alerts** (optional) for high-priority, negative or knowledge-gap tickets, with links to the Admin Portal
 - 🔐 **Admin Portal** with login, ticket status management and analytics charts
 
 ## 🔄 How It Works
@@ -64,6 +66,7 @@ Copy `.env.example` to `.env`:
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD=your_strong_password
 SLACK_WEBHOOK_URL=             # optional
+ADMIN_APP_URL=http://localhost:8501/Admin_Portal   # used by Slack links
 ```
 
 Make sure Ollama is running (`ollama serve` if it isn't), then start the app:
