@@ -1,0 +1,18 @@
+# UI & Visualization
+streamlit>=1.30.0
+pandas>=2.2.0
+numpy>=1.26.0,<2.3.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# AI, Embeddings & Vector Search
+sentence-transformers>=2.7.0
+faiss-cpu>=1.8.0
+
+# NLP Utilities
+textblob>=0.18.0
+langdetect>=1.0.9
+
+# Integrations & Config
+requests>=2.31.0
+python-dotenv>=1.0.0
